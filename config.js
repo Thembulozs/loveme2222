@@ -26,7 +26,7 @@ window.LOVE_CONFIG = {
   ],
 
   // Ngày bắt đầu yêu nhau (định dạng NĂM-THÁNG-NGÀY). Để "" nếu không muốn hiện bộ đếm ngày.
-  startDate: "2024-02-14",
+  startDate: "2024-06-01",
   counterText: "Chúng mình đã bên nhau {days} ngày",
 
   // Nhạc nền (không bắt buộc): bỏ file .mp3 vào thư mục assets rồi ghi "assets/ten-bai.mp3"
