@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0410" />
+  <title>Gửi em ❤</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Be+Vietnam+Pro:wght@300;400;500&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="heart" aria-hidden="true"></canvas>
+
+  <!-- Màn hình mở đầu -->
+  <section id="intro" class="intro">
+    <div class="envelope" aria-hidden="true">
+      <div class="envelope__flap"></div>
+      <div class="envelope__seal">❤</div>
+    </div>
+    <p class="intro__text" id="introText"></p>
+    <button class="intro__btn" id="openBtn" type="button"></button>
+  </section>
+
+  <!-- Nội dung chính -->
+  <main id="stage" class="stage" hidden>
+    <div class="name-wrap" id="nameWrap">
+      <h1 class="her-name" id="herName"></h1>
+      <p class="counter" id="counter" hidden></p>
+    </div>
+
+    <article class="letter" id="letter" aria-live="polite">
+      <div class="letter__body" id="letterBody"></div>
+      <p class="letter__sign" id="letterSign"></p>
+    </article>
+
+    <p class="hint" id="hint">Chạm vào màn hình để thả tim ❤</p>
+  </main>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Bật/tắt nhạc" hidden>♪</button>
+  <audio id="bgm" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
