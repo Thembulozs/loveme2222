@@ -1,6 +1,6 @@
 # loveme2222 ❤
 
-Website trái tim tặng người yêu: màn hình mở đầu hình phong thư, trái tim kết từ hàng nghìn hạt sáng đập theo nhịp, tim nhỏ bay lên, lời nhắn hiện ra từng chữ, và chạm vào màn hình để thả tim. Chỉ dùng HTML/CSS/JS thuần, không cần cài gì.
+Website trái tim tặng người yêu: màn hình mở đầu hình phong thư, trái tim cầu vồng kết từ hàng nghìn hạt sáng đập theo nhịp, pháo hoa, tim và emoji bay, meme vui bật lên, lời nhắn hiện ra từng chữ, câu hỏi "Em có yêu anh không?" với nút "Không" biết chạy trốn, và nhạc hộp nhạc tự soạn. Chỉ dùng HTML/CSS/JS thuần, không cần cài gì.
 
 ## Cá nhân hoá (chỉ sửa 1 file)
 
@@ -13,7 +13,9 @@ Mở `config.js` và sửa:
 | `introText`, `introButton` | Chữ ở màn hình mở đầu |
 | `message` | Lời nhắn, mỗi dòng là một phần tử |
 | `startDate` | Ngày bắt đầu yêu (`"YYYY-MM-DD"`), để `""` nếu không muốn hiện bộ đếm |
-| `music` | Đường dẫn nhạc nền, ví dụ `"assets/bai-hat.mp3"`, để `""` nếu không dùng |
+| `music` | `""` = nhạc hộp nhạc có sẵn, `"assets/bai-hat.mp3"` = bài riêng, `"off"` = tắt |
+| `memes` | Danh sách meme `{ emoji, text }` |
+| `question`, `yesText`, `noText`, `noDodges`, `yesReply` | Câu hỏi cuối thư và các câu trả lời |
 
 ## Xem thử trên máy
 

@@ -147,10 +147,13 @@ canvas {
   font-size: clamp(34px, calc(var(--hh) * 0.16), 76px);
   line-height: 1.1;
   color: #fff;
-  text-shadow:
-    0 0 8px rgba(255, 255, 255, .7),
-    0 0 22px rgba(255, 77, 141, .9),
-    0 0 48px rgba(255, 77, 141, .6);
+  background: linear-gradient(90deg, #fff 0%, #ffd1e3 20%, #ffe57a 40%, #fff 50%, #b5f0ff 60%, #ffb3f0 80%, #fff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 77, 141, .95)) drop-shadow(0 0 24px rgba(255, 77, 141, .55));
+  animation: shimmer 4s linear infinite, bob 3.2s ease-in-out infinite;
   word-break: break-word;
 }
 
@@ -267,7 +270,93 @@ body.wide .letter.is-visible { transform: translateY(-50%); }
 .music-btn.is-playing { animation: spin 4s linear infinite; }
 .music-btn.is-muted { opacity: .55; text-decoration: line-through; }
 
+/* ---------- Nền cực quang đổi màu ---------- */
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora span {
+  position: absolute;
+  width: 70vmax; height: 70vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .32;
+  mix-blend-mode: screen;
+  animation: drift 18s ease-in-out infinite alternate, hue 9s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) { background: #ff2e88; left: -25vmax; top: -20vmax; }
+.aurora span:nth-child(2) { background: #8a2be2; right: -30vmax; top: 10vh; animation-delay: -6s, -4s; animation-duration: 22s, 12s; }
+.aurora span:nth-child(3) { background: #ff8a3d; left: 10vw; bottom: -35vmax; animation-delay: -11s, -8s; opacity: .22; }
+
+/* ---------- Meme ---------- */
+.memes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.meme {
+  position: absolute;
+  max-width: min(250px, 70vw);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 10px;
+  background: #fff;
+  color: #2a0a24;
+  border-radius: 16px;
+  border: 3px solid #ff4d8d;
+  box-shadow: 6px 6px 0 #ffcc00, 0 10px 30px rgba(0,0,0,.35);
+  font: 600 13.5px/1.35 var(--font-body);
+  white-space: pre-line;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 4;
+  animation: meme-in .6s cubic-bezier(.2, 1.6, .4, 1) both, wobble 1.6s ease-in-out .6s infinite;
+}
+.meme.is-out { animation: meme-out .45s ease-in both; }
+.meme__emoji { font-size: 38px; line-height: 1; flex: none; animation: bounce .7s ease-in-out infinite alternate; }
+
+/* ---------- Câu hỏi có/không ---------- */
+.ask { margin-top: 16px; text-align: center; }
+.ask__q {
+  font-family: var(--font-script);
+  font-size: clamp(24px, 6.5vw, 30px);
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255, 77, 141, .9);
+  margin-bottom: 12px;
+  animation: bob 2.4s ease-in-out infinite;
+}
+.ask__btns { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 56px; }
+.ask__yes, .ask__no {
+  font: 600 16px/1 var(--font-body);
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 24px;
+  min-height: 48px;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.2, 1.6, .4, 1), left .3s ease, top .3s ease;
+}
+.ask__yes {
+  color: #fff;
+  background: linear-gradient(135deg, #ff3d8b, #ff9a3d, #ff3d8b);
+  background-size: 200% 100%;
+  box-shadow: 0 6px 24px rgba(255, 60, 130, .55);
+  animation: shimmer 3s linear infinite;
+}
+.ask__no { color: #5a1736; background: #ffe0ec; }
+.ask__no.is-running { position: fixed; z-index: 7; }
+.ask__reply {
+  margin-top: 14px;
+  font-family: var(--font-script);
+  font-size: clamp(24px, 7vw, 32px);
+  color: #ffe1ee;
+  animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) both, rainbow-glow 2s linear infinite;
+}
+
 /* ---------- Animations ---------- */
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12vw, 8vh) scale(1.15); } 100% { transform: translate(-6vw, 14vh) scale(.95); } }
+@keyframes hue { from { filter: blur(70px) hue-rotate(-45deg); } to { filter: blur(70px) hue-rotate(65deg); } }
+@keyframes meme-in { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 100% { transform: scale(1) rotate(var(--rot, -4deg)); opacity: 1; } }
+@keyframes meme-out { to { transform: scale(0) rotate(25deg) translateY(-40px); opacity: 0; } }
+@keyframes wobble { 0%, 100% { rotate: 0deg; } 50% { rotate: 4deg; } }
+@keyframes bounce { from { transform: translateY(0) scale(1); } to { transform: translateY(-5px) scale(1.12); } }
+@keyframes rainbow-glow { 0% { text-shadow: 0 0 14px #ff3d8b; } 33% { text-shadow: 0 0 14px #ffb13d; } 66% { text-shadow: 0 0 14px #8a5cff; } 100% { text-shadow: 0 0 14px #ff3d8b; } }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes beat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 15% { transform: translate(-50%, -50%) scale(1.2); } 30% { transform: translate(-50%, -50%) scale(1); } 45% { transform: translate(-50%, -50%) scale(1.12); } }
 @keyframes glow { 0%, 100% { box-shadow: 0 8px 30px rgba(255, 60, 130, .45); } 50% { box-shadow: 0 8px 46px rgba(255, 60, 130, .8); } }
@@ -276,5 +365,6 @@ body.wide .letter.is-visible { transform: translateY(-50%); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .envelope, .envelope__seal, .intro__btn, .hint.is-visible, .music-btn.is-playing { animation: none; }
+  .envelope, .envelope__seal, .intro__btn, .hint.is-visible, .music-btn.is-playing,
+  .aurora span, .her-name, .meme, .meme__emoji, .ask__q { animation: none; }
 }

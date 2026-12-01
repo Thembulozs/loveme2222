@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <canvas id="sky" aria-hidden="true"></canvas>
   <canvas id="heart" aria-hidden="true"></canvas>
 
@@ -35,8 +36,17 @@
     <article class="letter" id="letter" aria-live="polite">
       <div class="letter__body" id="letterBody"></div>
       <p class="letter__sign" id="letterSign"></p>
+      <div class="ask" id="ask" hidden>
+        <p class="ask__q" id="askQ"></p>
+        <div class="ask__btns">
+          <button class="ask__yes" id="yesBtn" type="button"></button>
+          <button class="ask__no" id="noBtn" type="button"></button>
+        </div>
+        <p class="ask__reply" id="askReply" hidden></p>
+      </div>
     </article>
 
+    <div class="memes" id="memes" aria-live="polite"></div>
     <p class="hint" id="hint">Chạm vào màn hình để thả tim ❤</p>
   </main>
 
@@ -44,6 +54,7 @@
   <audio id="bgm" loop preload="none"></audio>
 
   <script src="config.js"></script>
+  <script src="music.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
