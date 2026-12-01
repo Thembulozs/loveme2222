@@ -29,9 +29,31 @@ window.LOVE_CONFIG = {
   startDate: "2024-06-01",
   counterText: "Chúng mình đã bên nhau {days} ngày",
 
-  // Nhạc nền (không bắt buộc): bỏ file .mp3 vào thư mục assets rồi ghi "assets/ten-bai.mp3"
-  // Để "" nếu không dùng nhạc.
+  // Nhạc nền:
+  //   ""            → dùng bản nhạc hộp nhạc lãng mạn có sẵn (tự soạn, không bản quyền)
+  //   "assets/x.mp3" → dùng bài hát riêng của bạn (bỏ file vào thư mục assets)
+  //   "off"         → tắt nhạc
   music: "",
+
+  // Meme vui hiện ngẫu nhiên trên màn hình (thêm/xoá/sửa thoải mái)
+  memes: [
+    { emoji: "🐱", text: "Em là của anh. Không đổi, không trả, không bảo hành." },
+    { emoji: "😎", text: "Anh: tỏ ra ngầu.\nTim anh: 💓💓💓 200 nhịp/phút" },
+    { emoji: "🤖", text: "Đang tải tình yêu... 99%... ơ, tràn bộ nhớ rồi 💥" },
+    { emoji: "🐧", text: "Chim cánh cụt chọn một bạn đời suốt đời. Anh cũng vậy." },
+    { emoji: "🍜", text: "Em quan trọng hơn cả gói mì lúc 2 giờ sáng." },
+    { emoji: "🥔", text: "Anh chỉ là củ khoai tây... nhưng là củ khoai tây yêu em." },
+    { emoji: "📶", text: "Em phát wifi à? Sao anh kết nối mạnh thế này." },
+    { emoji: "🐶", text: "Mỗi lần em cười, anh ngơ như cún thấy xúc xích." },
+    { emoji: "🧲", text: "Em là nam châm hay sao mà anh cứ bị hút về phía em?" },
+  ],
+
+  // Câu hỏi cuối thư: nút "Không" sẽ chạy trốn 😏
+  question: "Em có yêu anh không?",
+  yesText: "Có 💖",
+  noText: "Không 😤",
+  noDodges: ["Bấm nhầm rồi 😏", "Không được đâu 🙅", "Thử lại đi 🤭", "Nút này hỏng rồi 🛠️", "Chọn bên kia nha 👉", "Đừng mà 🥺"],
+  yesReply: "Anh biết mà 🥰 Yêu em nhiều nhiều!",
 
   // Tiêu đề tab trình duyệt
   pageTitle: "Gửi em ❤",
